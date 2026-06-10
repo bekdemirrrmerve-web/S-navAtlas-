@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sınav Atlası | DGS • ALES • KPSS Offline Çalışma Uygulaması</title>
+<style>
+  :root{
+    --bg:#f7f5f1;--panel:#ffffff;--ink:#202124;--muted:#6b6f76;--line:#e5dfd6;
+    --brand:#7c5cff;--brand2:#13a388;--hot:#ff7a59;--soft:#f1edff;--ok:#178a5b;--warn:#a85f00;
+    --shadow:0 18px 45px rgba(34,28,20,.10);--radius:22px;
+  }
+  *{box-sizing:border-box} body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;background:radial-gradient(circle at 10% 0%,#fff8da 0,#f7f5f1 32%,#f8f7fb 100%);color:var(--ink)}
+  button,input,select,textarea{font:inherit} button{cursor:pointer;border:0}
+  .app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+  aside{position:sticky;top:0;height:100vh;overflow:auto;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);border-right:1px solid var(--line);padding:20px;z-index:5}
+  .logo{display:flex;align-items:center;gap:12px;margin-bottom:18px}.mark{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,var(--brand),#ff9a8b);box-shadow:var(--shadow);display:grid;place-items:center;color:#fff;font-weight:900}.logo h1{font-size:18px;margin:0}.logo p{font-size:12px;margin:2px 0 0;color:var(--muted)}
+  nav{display:grid;gap:8px}.navbtn{width:100%;padding:12px 13px;border-radius:15px;text-align:left;background:transparent;color:#34343a;display:flex;align-items:center;gap:10px}.navbtn.active,.navbtn:hover{background:var(--soft);color:#3515b6}.navbtn b{font-size:14px}.navbtn span:first-child{font-size:18px;width:24px;text-align:center}
+  .mini{font-size:12px;color:var(--muted);line-height:1.45}.pillrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pill{font-size:12px;padding:7px 10px;border-radius:999px;background:#f0eee9;border:1px solid var(--line)}
+  .sidecard{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 8px 22px rgba(0,0,0,.05)}
+  main{padding:28px 30px 70px;overflow:hidden}.topbar{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-bottom:20px}.hero{background:linear-gradient(135deg,#fff,#f5f1ff);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;background:radial-gradient(circle,#7c5cff33,transparent 60%)}
+  .hero h2{margin:0 0 6px;font-size:28px;letter-spacing:-.5px}.hero p{margin:0;color:var(--muted);max-width:780px;line-height:1.5}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.btn{padding:11px 14px;border-radius:14px;background:#f0eee9;color:#252525;border:1px solid var(--line);display:inline-flex;gap:8px;align-items:center}.btn.primary{background:linear-gradient(135deg,var(--brand),#9c7cff);color:white;border-color:transparent}.btn.green{background:#e8fff7;color:#006d55;border-color:#bcebdd}.btn.hot{background:#fff0eb;color:#9a3b20;border-color:#ffd1c2}.btn.dark{background:#202124;color:#fff;border-color:#202124}.btn:active{transform:translateY(1px)}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:16px}.card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.06)}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}
+  .card h3{margin:0 0 10px;font-size:18px}.card h4{margin:12px 0 8px}.muted{color:var(--muted)}.small{font-size:13px}.tiny{font-size:12px}.stat{font-size:30px;font-weight:900;letter-spacing:-1px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;gap:10px;align-items:center}.field{display:grid;gap:6px;margin:9px 0}.field label{font-size:12px;font-weight:800;color:#555;text-transform:uppercase;letter-spacing:.05em}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;outline:none}.field textarea{min-height:110px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#a899ff;box-shadow:0 0 0 4px #7c5cff18}
+  .tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 9px;background:#f4f1eb;border:1px solid var(--line);font-size:12px;margin:3px}.tag.purple{background:#f1edff;color:#3214a7}.tag.green{background:#eafff6;color:#006d55}.tag.orange{background:#fff2e8;color:#9d4b00}.tag.red{background:#ffefef;color:#a91717}.tag.blue{background:#eaf3ff;color:#1056a3}
+  .topiclist{display:grid;gap:8px;max-height:520px;overflow:auto;padding-right:4px}.topic{padding:12px;border:1px solid var(--line);background:#fff;border-radius:16px}.topic:hover{border-color:#c5b7ff}.topic.active{background:#f5f1ff;border-color:#a899ff}.topic b{display:block;margin-bottom:4px}.topic small{color:var(--muted);line-height:1.35;display:block}
+  .summarybox{line-height:1.62}.summarybox ul{padding-left:20px}.formula{background:#111827;color:#f9fafb;border-radius:16px;padding:14px;margin:10px 0;overflow:auto;border:1px solid #303747}.formula code{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.solution{background:#fbfaf8;border-left:4px solid var(--brand);border-radius:14px;padding:14px;margin-top:10px;line-height:1.55}.qcard{border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff;margin:10px 0}.qtitle{font-weight:800}.choices{display:grid;gap:8px;margin-top:10px}.choice{padding:10px;border:1px solid var(--line);border-radius:13px;background:#fbfaf8;text-align:left}.choice:hover{border-color:#a899ff}.choice.correct{background:#eafff6;border-color:#7bd9b8}.choice.wrong{background:#fff0ef;border-color:#ffb0aa}.hidden{display:none!important}.answer{display:none}.answer.open{display:block}
+  .progressbar{height:10px;border-radius:999px;background:#eee;overflow:hidden}.progressbar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));width:0%}.table{width:100%;border-collapse:collapse}.table th,.table td{border-bottom:1px solid var(--line);padding:10px;text-align:left;font-size:13px}.table th{color:#555;background:#fbfaf8}.kbd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#f1f1f1;border:1px solid #ddd;border-radius:7px;padding:2px 6px;font-size:12px}.toast{position:fixed;right:22px;bottom:22px;background:#202124;color:#fff;border-radius:16px;padding:13px 15px;box-shadow:var(--shadow);z-index:50;display:none;max-width:360px}.toast.show{display:block;animation:pop .2s ease-out}@keyframes pop{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .printArea{background:#fff;border:1px dashed #bbb;border-radius:18px;padding:16px;min-height:120px;line-height:1.55}.flash{perspective:1000px}.flashcard{min-height:180px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,#fff,#f5f1ff);display:grid;place-items:center;text-align:center;padding:24px;box-shadow:var(--shadow);font-size:22px;font-weight:850}.timer{font-size:48px;font-weight:900;letter-spacing:-1px}.badge{width:38px;height:38px;border-radius:14px;background:#f1edff;display:grid;place-items:center;font-size:19px}.notice{background:#fff7dc;border:1px solid #f4d675;color:#74510a;border-radius:16px;padding:12px;line-height:1.45}.oknote{background:#eafff6;border:1px solid #bcebdd;color:#006d55;border-radius:16px;padding:12px;line-height:1.45}
+  @media(max-width:980px){.app{grid-template-columns:1fr}aside{position:relative;height:auto}.grid{grid-template-columns:1fr}.span4,.span5,.span6,.span7,.span8,.span12{grid-column:1}.topbar{display:block}.hero h2{font-size:23px}main{padding:18px}.navbtn{display:inline-flex;width:auto}nav{display:flex;overflow:auto;padding-bottom:6px}}
+  @media print{aside,.topbar,.actions,.noPrint,.toast{display:none!important}main{padding:0}.app{display:block}.card,.hero{box-shadow:none;border:0}.printArea{border:0}.onlyPrint{display:block!important}body{background:white}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo"><div class="mark">SA</div><div><h1>Sınav Atlası</h1><p>DGS • ALES • KPSS offline koç</p></div></div>
+    <nav id="nav"></nav>
+    <div class="sidecard">
+      <b>Bugünün modu</b>
+      <p class="mini">25 dk odak + 5 dk mola, aktif hatırlama, aralıklı tekrar ve sınav tipi soru çözümü.</p>
+      <div class="progressbar"><i id="dailyProgress"></i></div>
+      <p class="mini"><span id="dailyText">0 görev tamamlandı</span></p>
+    </div>
+    <div class="sidecard">
+      <b>Offline çalışma</b>
+      <p class="mini">Bu dosya tek başına çalışır. Verilerin bu tarayıcıda saklanır. İnternet, üyelik veya API anahtarı gerekmez.</p>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div class="row">
+        <select id="examFilter" title="Sınav seç">
+          <option value="all">Tüm sınavlar</option><option>DGS</option><option>ALES</option><option>KPSS</option><option>YKS Temel</option>
+        </select>
+        <select id="courseFilter" title="Ders seç"></select>
+      </div>
+      <div class="row"><span class="tag purple" id="bankSize">Soru havuzu: 0</span><span class="tag green" id="basketSize">PDF sepeti: 0</span></div>
+    </div>
+
+    <section id="dashboard" class="view"></section>
+    <section id="topics" class="view hidden"></section>
+    <section id="formulas" class="view hidden"></section>
+    <section id="questions" class="view hidden"></section>
+    <section id="ask" class="view hidden"></section>
+    <section id="memory" class="view hidden"></section>
+    <section id="planner" class="view hidden"></section>
+    <section id="pdf" class="view hidden"></section>
+    <section id="data" class="view hidden"></section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const storeKey = 'sinavAtlasiOfflineV1';
+const views = [
+  ['dashboard','🏠','Ana Panel'],['topics','📚','Konu Özetleri'],['formulas','🧮','Formül Defteri'],['questions','✍️','Soru Bankası'],
+  ['ask','💬','Soru Sor'],['memory','🧠','Ezber Koçu'],['planner','📅','Çalışma Planı'],['pdf','🖨️','PDF Çıktı'],['data','🗂️','Veri Yönetimi']
+];
+const DATA = {
+  courses:{
+    'Matematik':{
+      exams:['DGS','ALES','KPSS','YKS Temel'], icon:'🧮',
+      topics:{
+        'Temel Kavramlar':{level:'Başlangıç',summary:['Sayı kümeleri; doğal, tam, rasyonel, irrasyonel ve reel sayıların özellikleriyle başlar.','Sınavda en çok işlem önceliği, tek-çift, pozitif-negatif, ardışık sayılar ve basamak değeri üzerinden çıkar.','Kural ezberinden çok hızlı sınıflandırma önemlidir: önce soru hangi sayı ailesinde, sonra hangi işlem kuralında?'], formulas:['Tek + Tek = Çift, Tek + Çift = Tek, Tek × Tek = Tek, Çift × herhangi = Çift','|a| = a (a≥0), |a| = -a (a<0)','Ardışık n sayı toplamı = n × (ilk + son) / 2','İşlem önceliği: Parantez → Üs/Kök → Çarpma/Bölme → Toplama/Çıkarma'], tips:['Tek-çift sorularında sayı vermek hız kazandırır.','Mutlak değerde kritik nokta içini sıfır yapan değerdir.'], memory:'Kümeleri merdiven gibi düşün: N ⊂ Z ⊂ Q ⊂ R. Her katta yeni sayı tipi eklenir.'},
+        'Bölme ve Bölünebilme':{level:'Temel',summary:['Bölünebilme kuralları sınavda işlem yükünü azaltır.','Kalan sorularında sayının bölümle ilişkisi n = bölen × bölüm + kalan şeklindedir.'], formulas:['a = bq + r, 0 ≤ r < b','2: son basamak çift','3 ve 9: rakamlar toplamı bölünür','4: son iki basamak; 8: son üç basamak','5: son basamak 0 veya 5','11: birer atlayarak toplam farkı 11’in katı'], tips:['Kalanı asla bölenden büyük/eşit bırakma.','3-9 için sayının tamamını değil rakam toplamını incele.'], memory:'Kalan, bölmenin artan parçasıdır; bölenin boyunu geçemez.'},
+        'EBOB - EKOK':{level:'Temel',summary:['EBOB ortak bölenlerin en büyüğü; EKOK ortak katların en küçüğüdür.','Paylaştırma, paketleme, fayanslama soruları EBOB; aynı anda tekrar etme, periyot, buluşma soruları EKOK ister.'], formulas:['a × b = EBOB(a,b) × EKOK(a,b)','EBOB: ortak asal çarpanların küçük üsleri','EKOK: tüm asal çarpanların büyük üsleri'], tips:['“En büyük parça” EBOB; “ilk kez tekrar” EKOK kokusu verir.'], memory:'EBOB bölüştürür, EKOK buluşturur.'},
+        'Rasyonel Sayılar':{level:'Temel',summary:['Kesirlerde pay parçayı, payda bütünü gösterir.','Sıralama, sadeleştirme ve kesir problemleri DGS/ALES/KPSS için ana omurgadır.'], formulas:['a/b + c/d = (ad+bc)/bd','a/b ÷ c/d = a/b × d/c','Kesrin değeri değişmeden genişletme: a/b = ka/kb'], tips:['Kesir karşılaştırırken çapraz çarpım hızlıdır.','Birim kesirlerde payda büyüdükçe değer küçülür.'], memory:'Pay yukarıda parça, payda aşağıda dayanak/bütün.'},
+        'Üslü Sayılar':{level:'Orta',summary:['Aynı tabanlı üslülerde üsler; aynı üslü sayılarda tabanlar birlikte işlenir.','Negatif üs ters çevirme anlamına gelir.'], formulas:['a^m · a^n = a^(m+n)','a^m / a^n = a^(m-n)','(a^m)^n = a^(mn)','a^(-n)=1/a^n','(ab)^n=a^n b^n'], tips:['Tabanları eşitlemeye çalış.','Negatif işareti ile negatif üssü karıştırma.'], memory:'Üs çarpımda toplanır, bölmede çıkarılır; parantezde çarpılır.'},
+        'Köklü Sayılar':{level:'Orta',summary:['Köklü ifadeler üslü sayıların devamıdır.','Kök içinden tam kare çarpan dışarı alınır.'], formulas:['√(ab)=√a·√b','√(a/b)=√a/√b','√(a²)=|a|','a√b + c√b = (a+c)√b'], tips:['Önce kök içini asal çarpanlara ayır.','Benzer kökler toplanır, benzemeyenler toplanmaz.'], memory:'Kökün dışına çift çıkan çıkar; tek kalan içeride kalır.'},
+        'Oran - Orantı':{level:'Temel',summary:['Oran karşılaştırma, orantı eşit oran demektir.','Sınavda yaş, hız, karışım, ölçek ve işçi problemlerinde sürekli kullanılır.'], formulas:['a/b = c/d ⇒ ad = bc','Doğru orantı: x/y = sabit','Ters orantı: x·y = sabit'], tips:['Birim başına düşeni bulmak birçok soruyu çözer.','Ters orantıda biri artarken diğeri azalır.'], memory:'Doğru orantı beraber yürür; ters orantı tahterevalli gibidir.'},
+        'Denklemler':{level:'Temel-Orta',summary:['Bilinmeyeni yalnız bırakma sanatıdır.','Sözel problemleri denkleme çevirmek, sınavın en büyük zaman kazancıdır.'], formulas:['ax+b=c ⇒ x=(c-b)/a','İki bilinmeyen için yok etme veya yerine koyma','Eşitliğin iki tarafına aynı işlem uygulanır'], tips:['Soru metnindeki “fazlası, eksiği, katı, yarısı” kelimelerini matematik diline çevir.'], memory:'Denklem terazidir; iki tarafa aynı hamleyi yaparsan denge bozulmaz.'},
+        'Problemler':{level:'Orta',summary:['Yaş, işçi-havuz, hız, yüzde, kar-zarar ve karışım soruları en çok çıkan problem türleridir.','Soru kökünü okumadan işlem yapmak en pahalı hatadır.'], formulas:['Hız = Yol / Zaman','İş = Hız × Zaman','Kar % = Kar / Maliyet × 100','Yüzde değişim = Değişim / İlk değer × 100'], tips:['Önce ne sorulduğunu yuvarlak içine al.','Tablo kurmak özellikle yaş ve işçi sorularında çok hızlandırır.'], memory:'Problemlerde hikâyeyi değil ilişkiyi çöz: kim, ne kadar, ne zaman?'},
+        'Permütasyon - Kombinasyon - Olasılık':{level:'Orta-İleri',summary:['Permütasyon sıralama, kombinasyon seçme işidir.','Olasılık istenen durumun tüm duruma oranıdır.'], formulas:['P(n,r)=n!/(n-r)!','C(n,r)=n!/[r!(n-r)!]','P(A)=İstenen / Tüm','Bağımsız olay: P(A∩B)=P(A)P(B)'], tips:['Sıra önemliyse permütasyon, önemli değilse kombinasyon.','“En az” sorularında tümden istenmeyeni çıkarmak daha kısa olabilir.'], memory:'Permütasyon podyum sırası, kombinasyon çanta seçimi.'}
+      }
+    },
+    'Geometri':{
+      exams:['DGS','ALES','KPSS','YKS Temel'], icon:'📐',
+      topics:{
+        'Açılar ve Doğrular':{level:'Temel',summary:['Paralel doğrularda yöndeş, iç ters, dış ters açı ilişkileri ana konudur.','Açı soruları genelde yardımcı çizgiyle çözülür.'],formulas:['Doğru açı = 180°','Tam açı = 360°','Tümler iki açı toplamı = 90°','Bütünler iki açı toplamı = 180°'],tips:['Paralel gördüğünde Z, U, F açılarını ara.'],memory:'Z iç ters, F yöndeş, U bütünler diye kodla.'},
+        'Üçgenler':{level:'Temel-Orta',summary:['Üçgenin iç açıları toplamı 180°dir.','Benzerlik ve alan soruları DGS/ALES için çok önemlidir.'],formulas:['İç açı toplamı = 180°','Alan = taban × yükseklik / 2','Pisagor: a²+b²=c²','Benzer üçgenlerde alan oranı = benzerlik oranının karesi'],tips:['Dik üçgen görürsen 3-4-5, 5-12-13, 8-15-17 üçlülerini kontrol et.'],memory:'Üçgenin kalbi: açı toplamı, alan ve benzerlik.'},
+        'Dörtgenler':{level:'Orta',summary:['Paralelkenar, dikdörtgen, kare, eşkenar dörtgen ve yamuk özel dörtgenlerdir.','Özel dörtgenlerde köşegen özellikleri çok soru çözdürür.'],formulas:['Dikdörtgen alan = a·b','Kare alan = a²','Paralelkenar alan = taban·yükseklik','Yamuk alan = (alt taban + üst taban)·h/2'],tips:['Karede köşegen a√2, eşkenar üçgende yükseklik a√3/2 akılda kalsın.'],memory:'Dörtgenlerde alan formülleri “taban-yükseklik” ailesidir.'},
+        'Çember ve Daire':{level:'Orta',summary:['Çember çevre, daire alan bölgesidir.','Merkez açı-yay ilişkisi ve alan çevre formülleri sınavın klasikleridir.'],formulas:['Çevre = 2πr','Alan = πr²','Yay uzunluğu = 2πr·α/360','Daire dilimi alanı = πr²·α/360'],tips:['Yarıçapı ikiye katlarsan alan dört katına çıkar.'],memory:'Çevre r ile, alan r² ile büyür.'},
+        'Analitik Geometri':{level:'Orta',summary:['Koordinat düzleminde nokta, doğru, eğim ve uzaklık ilişkilerini inceler.','ALES’te grafik yorumlama ile birleşebilir.'],formulas:['Eğim m=(y₂-y₁)/(x₂-x₁)','İki nokta arası uzaklık = √[(x₂-x₁)²+(y₂-y₁)²]','Orta nokta = ((x₁+x₂)/2,(y₁+y₂)/2)'],tips:['Eğim artış/birim yatay değişimdir.'],memory:'Eğim merdivenin dikliğidir.'}
+      }
+    },
+    'Türkçe':{
+      exams:['DGS','ALES','KPSS','YKS Temel'], icon:'📝',
+      topics:{
+        'Sözcükte Anlam':{level:'Temel',summary:['Gerçek, mecaz, terim, yan anlam, eş/zıt anlam ve anlam ilişkileri incelenir.','Sınavda kelimeyi cümle içindeki göreviyle değerlendirmek gerekir.'],formulas:['Bağlam > Sözlük anlamı','Terim anlam = belirli bilim/sanat alanına ait özel anlam'],tips:['Kelimenin tek başına değil cümledeki görevine bak.'],memory:'Sözcük anlamında kral bağlamdır.'},
+        'Cümlede Anlam':{level:'Temel-Orta',summary:['Neden-sonuç, amaç-sonuç, koşul, karşılaştırma, varsayım, yorum ve çıkarım türleri ölçülür.'],formulas:['Neden-sonuç: çünkü / -dığı için','Amaç-sonuç: için / amacıyla','Koşul: ise / şartıyla'],tips:['Soru “kesin çıkarılır” diyorsa yorum değil metindeki zorunlu sonucu ara.'],memory:'Kesin çıkarım, metnin mecbur bıraktığı sonuçtur.'},
+        'Paragraf':{level:'Ana konu',summary:['Ana düşünce, yardımcı düşünce, anlatım biçimi, akış, cümle yerleştirme ve paragraf tamamlama sınavların kalbidir.','Hızlı çözüm için önce soru kökü, sonra metin okunur.'],formulas:['Ana düşünce = yazarın asıl söylemek istediği','Yardımcı düşünce = ana fikri destekleyen ayrıntı','Konu = metin ne hakkında?'],tips:['Paragrafta kendi fikrini değil yazarın fikrini seç.','Mutlak ifadeler: her zaman, asla, kesinlikle genelde dikkat ister.'],memory:'Konu “ne anlatıyor”, ana fikir “ne demek istiyor”.'},
+        'Dil Bilgisi':{level:'Orta',summary:['Sözcük türleri, cümlenin ögeleri, fiilimsi, ekler ve anlatım bozukluğu konularını kapsar.'],formulas:['Yüklem bulunmadan öge bulunmaz','Fiilimsi ekleri: -an, -ası, -mez, -ar, -dik, -ecek, -miş; -ma, -ış, -mak; -ken, -alı, -madan, -ınca...'],tips:['Öge sorularında önce yüklemi bul, sonra soruları yükleme sor.'],memory:'Yüklem cümlenin kalbidir.'},
+        'Yazım ve Noktalama':{level:'Temel',summary:['Büyük harf, birleşik kelime, sayı yazımı, de/ki/mi ayrımı ve noktalama işaretleri ölçülür.'],formulas:['Bağlaç olan de ayrı yazılır, bulunma eki -de bitişik yazılır','Soru eki mi ayrı yazılır','Bağlaç olan ki ayrı; ek olan -ki bitişik'],tips:['“de”yi çıkarınca anlam bozulmuyorsa bağlaçtır, ayrı yazılır.'],memory:'De’yi çıkar dene; cümle ayakta kalıyorsa ayrı.'}
+      }
+    },
+    'Sözel ve Sayısal Mantık':{
+      exams:['ALES','DGS','KPSS'], icon:'🧩',
+      topics:{
+        'Sözel Mantık':{level:'Orta',summary:['Sıralama, eşleştirme, tablo, koşul ve çıkarım sorularını kapsar.','Bilgiyi görselleştirmek çözümün yarısıdır.'],formulas:['Kesin bilgi → tabloya direkt yazılır','Koşullu bilgi → seçeneklerle test edilir','Olumsuz bilgi → eleme alanı'],tips:['Her koşulu ayrı sembolle işaretle.','Seçenekler üzerinden gitmek bazen daha hızlıdır.'],memory:'Mantık sorusunda beyin değil tablo yorulur.'},
+        'Sayısal Mantık':{level:'Orta',summary:['Şekil, tablo, grafik, sayı dizisi ve işlem kurgularını ölçer.'],formulas:['Dizi farkları: ardışık fark, ikinci fark, çarpan ilişkisi','Tablo soruları: toplam, oran, yüzde, değişim'],tips:['Önce örüntünün sabit mi artan mı azalan mı olduğuna bak.'],memory:'Örüntü sorusu ritim yakalama oyunudur.'}
+      }
+    },
+    'Tarih':{
+      exams:['KPSS','YKS Temel'], icon:'🏛️',
+      topics:{
+        'İnkılap Tarihi':{level:'KPSS',summary:['Milli Mücadele, kongreler, TBMM, cepheler, antlaşmalar ve Atatürk ilkeleri temel konulardır.','Kronoloji kurmak başarıyı ciddi artırır.'],formulas:['Kronoloji zinciri: Mondros → Havza → Amasya → Erzurum → Sivas → Amasya Görüşmeleri → TBMM','Atatürk ilkeleri: Cumhuriyetçilik, Milliyetçilik, Halkçılık, Devletçilik, Laiklik, İnkılapçılık'],tips:['Antlaşma sorularında tarih ve sonuç eşleştirmesi yap.'],memory:'İnkılap tarihini film şeridi gibi sıraya koy.'},
+        'Osmanlı Tarihi':{level:'KPSS',summary:['Kuruluş, yükselme, duraklama, gerileme, dağılma dönemleri; ıslahatlar ve kurumlar öne çıkar.'],formulas:['Kuruluş: beylikten devlete','Yükselme: merkezi otorite ve fetih','Gerileme/dağılma: ıslahat ve diplomasi'],tips:['Islahatları dönem-padişah-amaç şeklinde tabloya dök.'],memory:'Osmanlı’da dönem mantığı neden-sonuçla akar.'}
+      }
+    },
+    'Coğrafya':{
+      exams:['KPSS','YKS Temel'], icon:'🌍',
+      topics:{
+        'Türkiye Fiziki Coğrafyası':{level:'KPSS',summary:['Dağlar, ovalar, platolar, akarsular, iklim ve bitki örtüsü temel başlıklardır.','Harita bilgisiyle birlikte sorulduğunda ayırt edici olur.'],formulas:['Yükselti arttıkça sıcaklık genel olarak azalır','Karasallık arttıkça sıcaklık farkı artar'],tips:['Bölge ezberi yerine neden-sonuç kur: yükselti, denize uzaklık, enlem.'],memory:'Coğrafyada her cevap “neden burada?” sorusuna dayanır.'},
+        'Nüfus ve Ekonomi':{level:'KPSS',summary:['Nüfus dağılışı, göç, tarım, sanayi, ulaşım ve ticaret konularını kapsar.'],formulas:['Nüfus yoğunluğu = Nüfus / Alan','Doğal nüfus artışı = Doğum - Ölüm'],tips:['Grafiklerde önce eksenleri oku; sonra yoruma geç.'],memory:'Grafik okumadan yorum yapma; önce eksen, sonra eğilim.'}
+      }
+    },
+    'Vatandaşlık':{
+      exams:['KPSS'], icon:'⚖️',
+      topics:{
+        'Anayasa ve Temel Haklar':{level:'KPSS',summary:['Devletin temel yapısı, temel hak ve özgürlükler, yasama-yürütme-yargı ayrımı konunun omurgasıdır.'],formulas:['Yasama: TBMM','Yürütme: Cumhurbaşkanı ve idare','Yargı: bağımsız ve tarafsız mahkemeler'],tips:['Yetki sorularında kurumları karıştırma; önce hangi kuvvet olduğunu bul.'],memory:'Üç kuvveti üç oda gibi düşün: yasa, uygulama, denetim.'},
+        'İdare Hukuku Temelleri':{level:'KPSS',summary:['Merkezi yönetim, yerinden yönetim, idari işlem ve kamu hizmeti temel başlıklardır.'],formulas:['Merkezi yönetim: başkent + taşra','Yerinden yönetim: yerel yönetimler + hizmet kuruluşları'],tips:['Belediye/il özel idaresi gibi yerel yapıları merkezi idareyle karıştırma.'],memory:'Merkez yönetir, yerel yerinde çözer.'}
+      }
+    },
+    'Güncel Bilgiler':{
+      exams:['KPSS'], icon:'🗞️',
+      topics:{
+        'Güncel Bilgiler Not Alanı':{level:'Kişisel',summary:['Bu alan internetsiz olduğu için güncel olayları otomatik çekmez. Kendi notlarını ekleyip PDF sepetine alabilirsin.','KPSS için tarih, kurum, ödül, spor, kültür-sanat ve uluslararası gelişmeleri aylık notlamak iyi olur.'],formulas:['Aylık not şablonu: Tarih • Olay • Kişi/Kurum • Anahtar kelime'],tips:['Güncel bilgiler için kısa kartlar oluştur; uzun metin yerine anahtar kelime çalış.'],memory:'Güncel bilgi ezberinde kart sistemi en temiz yöntemdir.'}
+      }
+    }
+  }
+};
+let state = loadState();
+let questionBank = state.questionBank || [];
+let basket = state.basket || [];
+let progress = state.progress || {done:0, correct:0, wrong:0, sessions:[]};
+let currentView = 'dashboard';
+let currentTopic = null;
+let flashIndex = 0;
+let timer = {left:25*60, running:false, handle:null};
+
+function defaultState(){return {questionBank:[], basket:[], progress:{done:0,correct:0,wrong:0,sessions:[]}, notes:[], cards:[], studyPlan:[], selectedExam:'all', selectedCourse:'Matematik'};}
+function loadState(){try{return {...defaultState(), ...(JSON.parse(localStorage.getItem(storeKey)||'{}'))};}catch(e){return defaultState();}}
+function saveState(){state.questionBank=questionBank;state.basket=basket;state.progress=progress;state.selectedExam=$('#examFilter')?.value||'all';state.selectedCourse=$('#courseFilter')?.value||'Matematik';localStorage.setItem(storeKey, JSON.stringify(state)); updateBadges();}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function esc(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#039;','"':'&quot;'}[m]));}
+function uid(){return Math.random().toString(36).slice(2,10)}
+function courseNames(){return Object.keys(DATA.courses)}
+function selectedCourse(){return $('#courseFilter').value || 'Matematik'}
+function selectedExam(){return $('#examFilter').value || 'all'}
+function topicsFor(course=selectedCourse()){return DATA.courses[course]?.topics || {}}
+function allTopicRecords(){let arr=[]; for(const [course,c] of Object.entries(DATA.courses)){for(const [topic,t] of Object.entries(c.topics)){arr.push({course,topic,...t,exams:c.exams})}} return arr;}
+function updateBadges(){ $('#bankSize').textContent = `Soru havuzu: ${questionBank.length}`; $('#basketSize').textContent = `PDF sepeti: ${basket.length}`; const pct=Math.min(100, (progress.done%10)*10); $('#dailyProgress').style.width=pct+'%'; $('#dailyText').textContent=`${progress.done} görev • ${progress.correct} doğru • ${progress.wrong} yanlış`; }
+function init(){
+  $('#nav').innerHTML = views.map(v=>`<button class="navbtn ${v[0]==='dashboard'?'active':''}" data-view="${v[0]}"><span>${v[1]}</span><b>${v[2]}</b></button>`).join('');
+  $('#nav').addEventListener('click',e=>{const b=e.target.closest('button[data-view]'); if(!b)return; showView(b.dataset.view);});
+  $('#courseFilter').innerHTML = courseNames().map(c=>`<option ${state.selectedCourse===c?'selected':''}>${esc(c)}</option>`).join('');
+  $('#examFilter').value = state.selectedExam || 'all';
+  $('#courseFilter').addEventListener('change',()=>{saveState(); renderAll();}); $('#examFilter').addEventListener('change',()=>{saveState(); renderAll();});
+  if(questionBank.length===0) seedBaseQuestions();
+  renderAll(); showView('dashboard'); updateBadges();
+}
+function showView(id){currentView=id; $$('.view').forEach(v=>v.classList.toggle('hidden',v.id!==id)); $$('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===id)); if(id==='memory') renderMemory(); if(id==='pdf') renderPdf(); if(id==='questions') renderQuestions(); window.scrollTo({top:0,behavior:'smooth'});}
+function renderAll(){renderDashboard(); renderTopics(); renderFormulas(); renderQuestions(); renderAsk(); renderMemory(); renderPlanner(); renderPdf(); renderData(); updateBadges();}
+function renderDashboard(){
+  const c=DATA.courses[selectedCourse()];
+  $('#dashboard').innerHTML = `
+    <div class="hero"><h2>Bugün sınava biraz daha yaklaşıyoruz ✨</h2><p>Bu uygulama tek HTML dosyasıdır: konu özetleri, formüller, çözümlü soru bankası, soru sorma alanı, aktif hatırlama kartları, çalışma planı ve PDF çıktısı içerir. Offline çalışır; notlarını ve sorularını tarayıcıda saklar.</p>
+      <div class="actions"><button class="btn primary" onclick="showView('topics')">📚 Konu çalış</button><button class="btn green" onclick="showView('questions')">✍️ Soru çöz</button><button class="btn hot" onclick="generateQuestionSet(500)">⚡ 500 soru üret</button><button class="btn dark" onclick="generateQuestionSet(5000)">🚀 5000 sınav tipi soru havuzu oluştur</button></div>
+    </div>
+    <div class="grid">
+      <div class="card span4"><div class="between"><div><h3>Seçili ders</h3><div class="stat">${esc(c.icon)} ${esc(selectedCourse())}</div><p class="muted small">${Object.keys(c.topics).length} konu • ${c.exams.join(' / ')}</p></div></div></div>
+      <div class="card span4"><h3>Soru performansı</h3><div class="stat">${progress.correct}/${progress.correct+progress.wrong || 0}</div><p class="muted small">Doğru / çözülen oranı. Yanlışları PDF sepetine atıp tekrar föyü yapabilirsin.</p></div>
+      <div class="card span4"><h3>PDF sepeti</h3><div class="stat">${basket.length}</div><p class="muted small">Konu, formül, soru ve notları sepete at; sonra yazdır veya PDF kaydet.</p></div>
+      <div class="card span7"><h3>Akıllı çalışma akışı</h3><div class="row"><span class="tag purple">1. Özet oku</span><span class="tag green">2. Formül kartı</span><span class="tag orange">3. Soru çöz</span><span class="tag blue">4. Yanlışı sepete at</span><span class="tag red">5. 24 saat sonra tekrar</span></div><p class="summarybox">Ben olsam her konu için önce 10 dakikalık özet, sonra 15 soru, sonra 3 dakikalık “kendime anlatıyorum” turu yapardım. Bu dosyanın ezber koçu kısmı tam bu mantıkla kurulu.</p></div>
+      <div class="card span5"><h3>Hızlı arama</h3><div class="field"><input id="quickSearch" placeholder="Örn: temel kavramlar, paragraf, EBOB, anayasa..." oninput="quickSearch(this.value)"></div><div id="quickResults" class="topiclist"></div></div>
+      <div class="card span12"><h3>Ders haritası</h3><div>${courseNames().map(name=>`<span class="tag ${name===selectedCourse()?'purple':''}">${DATA.courses[name].icon} ${esc(name)} • ${Object.keys(DATA.courses[name].topics).length} konu</span>`).join('')}</div></div>
+    </div>`;
+}
+function quickSearch(q){
+  const box=$('#quickResults'); if(!q.trim()){box.innerHTML='';return}
+  const res=allTopicRecords().filter(r=>(r.course+' '+r.topic+' '+r.summary.join(' ')+' '+r.formulas.join(' ')).toLowerCase().includes(q.toLowerCase())).slice(0,8);
+  box.innerHTML=res.map(r=>`<div class="topic" onclick="selectCourseTopic('${escAttr(r.course)}','${escAttr(r.topic)}')"><b>${esc(r.course)} › ${esc(r.topic)}</b><small>${esc(r.summary[0])}</small></div>`).join('') || '<p class="muted small">Sonuç bulunamadı. Soru sor alanından dene.</p>';
+}
+function escAttr(s){return String(s).replace(/'/g,"\\'").replace(/"/g,'&quot;')}
+function selectCourseTopic(course,topic){$('#courseFilter').value=course; currentTopic=topic; saveState(); renderAll(); showView('topics'); setTimeout(()=>renderTopicDetail(course,topic),50)}
+function renderTopics(){
+  const topics=topicsFor(); const first=currentTopic && topics[currentTopic] ? currentTopic : Object.keys(topics)[0]; currentTopic=first;
+  $('#topics').innerHTML = `<div class="hero"><h2>📚 Konu Özetleri</h2><p>Kısa, sınav odaklı ve PDF’e atılabilir notlar. Soldan konu seç; özet, formül, ipucu ve ezber tekniği tek ekranda gelsin.</p></div>
+  <div class="grid"><div class="card span4"><h3>${esc(selectedCourse())} konuları</h3><div class="topiclist">${Object.entries(topics).map(([name,t])=>`<div class="topic ${name===first?'active':''}" data-topic="${esc(name)}"><b>${esc(name)}</b><small>${esc(t.level)} • ${esc(t.summary[0])}</small></div>`).join('')}</div></div><div class="card span8" id="topicDetail"></div></div>`;
+  $('#topics .topiclist').addEventListener('click',e=>{const t=e.target.closest('.topic[data-topic]'); if(!t)return; currentTopic=t.dataset.topic; $$('#topics .topic').forEach(x=>x.classList.toggle('active',x===t)); renderTopicDetail(selectedCourse(),currentTopic);});
+  renderTopicDetail(selectedCourse(), first);
+}
+function renderTopicDetail(course,topic){
+  const t=DATA.courses[course].topics[topic]; if(!t)return;
+  $('#topicDetail').innerHTML = `<div class="between"><h3>${esc(topic)}</h3><span class="tag purple">${esc(course)}</span></div>
+    <div class="summarybox"><h4>Kısa özet</h4><ul>${t.summary.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <h4>Formül / kural hatırlatma</h4>${t.formulas.map(f=>`<div class="formula"><code>${esc(f)}</code></div>`).join('')}
+    <h4>Sınav ipuçları</h4><ul>${t.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="oknote"><b>Ezber kodu:</b> ${esc(t.memory)}</div></div>
+    <div class="actions"><button class="btn primary" onclick="addTopicToBasket('${escAttr(course)}','${escAttr(topic)}')">➕ PDF sepetine ekle</button><button class="btn green" onclick="makeFlashCards('${escAttr(course)}','${escAttr(topic)}')">🧠 Kart oluştur</button><button class="btn hot" onclick="generateTopicQuestions('${escAttr(course)}','${escAttr(topic)}',50)">50 soru üret</button></div>`;
+}
+function addTopicToBasket(course,topic){const t=DATA.courses[course].topics[topic]; basket.push({id:uid(),type:'Konu özeti',title:`${course} - ${topic}`,body:`Özet:\n- ${t.summary.join('\n- ')}\n\nFormüller/Kurallar:\n- ${t.formulas.join('\n- ')}\n\nİpuçları:\n- ${t.tips.join('\n- ')}\n\nEzber kodu: ${t.memory}`}); saveState(); toast('Konu PDF sepetine eklendi.');}
+function renderFormulas(){
+  const recs=allTopicRecords().filter(r=>selectedExam()==='all'||r.exams.includes(selectedExam())).filter(r=>selectedCourse()==='Tüm Dersler'||r.course===selectedCourse());
+  $('#formulas').innerHTML=`<div class="hero"><h2>🧮 Formül Defteri</h2><p>Bir konu adı yazınca formüller ve kısa özet gelir. “Matematik temel kavramlar” gibi aratabilirsin.</p></div>
+  <div class="grid"><div class="card span4"><h3>Formül ara</h3><div class="field"><input id="formulaSearch" placeholder="Örn: temel kavramlar, hız, alan, paragraf..." oninput="filterFormulas(this.value)"></div><div class="notice">Formül dediğimiz şey sadece matematik değil; Türkçe ve vatandaşlıkta “kural kartı” olarak çalışır.</div></div><div class="card span8"><div id="formulaResults">${formulaCards(recs.slice(0,14))}</div></div></div>`;
+}
+function formulaCards(list){return list.map(r=>`<div class="qcard"><div class="between"><b>${esc(r.course)} › ${esc(r.topic)}</b><button class="btn" onclick="addTopicToBasket('${escAttr(r.course)}','${escAttr(r.topic)}')">PDF’e ekle</button></div><p class="muted small">${esc(r.summary[0])}</p>${r.formulas.map(f=>`<div class="formula"><code>${esc(f)}</code></div>`).join('')}</div>`).join('') || '<p class="muted">Sonuç yok.</p>'}
+function filterFormulas(q){const list=allTopicRecords().filter(r=>(r.course+' '+r.topic+' '+r.formulas.join(' ')+' '+r.summary.join(' ')).toLowerCase().includes(q.toLowerCase())); $('#formulaResults').innerHTML=formulaCards(list.slice(0,30));}
+function seedBaseQuestions(){
+  questionBank = [
+    q('Matematik','Temel Kavramlar','DGS','Orta','a ve b ardışık iki tek sayı, a<b ve a+b=40 ise b kaçtır?',['17','19','21','23','25'],2,'Ardışık tek sayılar x ve x+2 alınır. x+x+2=40 ⇒ 2x=38 ⇒ x=19. Büyük sayı b=21.','Ardışık tek sayılar: x, x+2, x+4...'),
+    q('Matematik','Problemler','ALES','Orta','Bir ürün %20 zamdan sonra 240 TL oluyorsa ilk fiyat kaç TL’dir?',['180','190','200','210','220'],2,'İlk fiyat x olsun. Zamlı fiyat 1,20x=240 ⇒ x=200.','%20 zam = 1,20 ile çarpma'),
+    q('Matematik','Oran - Orantı','KPSS','Temel','3 kalem 45 TL ise 8 kalem kaç TL’dir?',['90','100','110','120','135'],3,'Birim fiyat 45/3=15 TL. 8 kalem 8×15=120 TL.','Doğru orantı: adet artarsa fiyat artar.'),
+    q('Geometri','Üçgenler','DGS','Temel','Dik kenarları 6 ve 8 olan üçgenin hipotenüsü kaçtır?',['9','10','12','14','15'],1,'Pisagor: 6²+8²=c² ⇒ 36+64=100 ⇒ c=10.','Pisagor: a²+b²=c²'),
+    q('Geometri','Çember ve Daire','KPSS','Orta','Yarıçapı 5 olan dairenin alanı kaç π birimkaredir?',['10π','15π','20π','25π','50π'],3,'Alan = πr² = π·5² = 25π.','Daire alanı = πr²'),
+    q('Türkçe','Paragraf','ALES','Orta','Bir paragrafta yazarın asıl anlatmak istediği düşünceye ne ad verilir?',['Konu','Ana düşünce','Yardımcı düşünce','Başlık','Örnek'],1,'Ana düşünce, yazarın metin boyunca asıl savunduğu veya iletmek istediği temel fikirdir.','Konu “ne hakkında”, ana düşünce “ne demek istiyor”.'),
+    q('Türkçe','Yazım ve Noktalama','KPSS','Temel','“Sen de gel.” cümlesindeki “de” neden ayrı yazılmıştır?',['Ek olduğu için','Bağlaç olduğu için','Özel isim olduğu için','Soru eki olduğu için','Zarf olduğu için'],1,'Buradaki “de” bağlaçtır. Cümleden çıkarıldığında “Sen gel” anlamlı kalır, bu yüzden ayrı yazılır.','Bağlaç olan de ayrı yazılır.'),
+    q('Sözel ve Sayısal Mantık','Sözel Mantık','ALES','Orta','A, B’den önce; C, A’dan sonra geliyorsa kesin olan hangisidir?',['C en sondadır','A, B’den sonradır','A, C’den öncedir','B, C’den öncedir','B en baştadır'],2,'Verilenler: A<B değil, A B’den önce; C de A’dan sonra. Kesin olan A, C’den öncedir.','Koşulları çizgi üzerinde göster.'),
+    q('Tarih','İnkılap Tarihi','KPSS','Temel','Milli Mücadele’nin gerekçe, amaç ve yöntemini belirten belge hangisidir?',['Havza Genelgesi','Amasya Genelgesi','Erzurum Kongresi','Sivas Kongresi','Misak-ı Milli'],1,'Amasya Genelgesi, Milli Mücadele’nin gerekçesi, amacı ve yöntemini ortaya koyar.','Kronoloji ve belge-içerik eşleştirmesi yap.'),
+    q('Coğrafya','Nüfus ve Ekonomi','KPSS','Temel','Nüfus yoğunluğu hangi formülle bulunur?',['Alan/Nüfus','Nüfus/Alan','Doğum-Ölüm','Göç/Nüfus','Nüfus×Alan'],1,'Nüfus yoğunluğu = toplam nüfus / yüz ölçümü.','Yoğunluk = miktar / alan'),
+    q('Vatandaşlık','Anayasa ve Temel Haklar','KPSS','Temel','Türkiye’de yasama yetkisi hangi kuruma aittir?',['Cumhurbaşkanı','TBMM','Anayasa Mahkemesi','Danıştay','Bakanlıklar'],1,'Yasama yetkisi Türkiye Büyük Millet Meclisi’ne aittir.','Yasama: TBMM; yürütme: Cumhurbaşkanı ve idare; yargı: mahkemeler.')
+  ];
+  saveState();
+}
+function q(course,topic,exam,diff,text,choices,answer,solution,formula){return {id:uid(),course,topic,exam,diff,text,choices,answer,solution,formula,created:new Date().toISOString(),generated:false};}
+function renderQuestions(){
+  const courses=courseNames(); const topics=Object.keys(topicsFor());
+  $('#questions').innerHTML=`<div class="hero"><h2>✍️ Soru Bankası</h2><p>Çözümlü sorular, formül hatırlatmaları ve sınav tipi örnekler. İstersen tek tuşla 5000 şablonlu soru havuzu oluşturabilirsin.</p><div class="actions"><button class="btn primary" onclick="generateQuestionSet(500)">500 soru üret</button><button class="btn dark" onclick="generateQuestionSet(5000)">5000 soru üret</button><button class="btn green" onclick="showAddQuestion()">Kendi sorumu ekle</button></div></div>
+  <div class="grid"><div class="card span4"><h3>Filtre</h3><div class="field"><label>Ders</label><select id="qCourse" onchange="renderQuestionList()"><option value="all">Tüm dersler</option>${courses.map(c=>`<option ${selectedCourse()===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div><div class="field"><label>Konu</label><input id="qTopicSearch" placeholder="Konu ara" oninput="renderQuestionList()"></div><div class="field"><label>Arama</label><input id="qSearch" placeholder="Soru içinde ara" oninput="renderQuestionList()"></div><div id="addQuestionBox" class="hidden">${addQuestionForm()}</div></div><div class="card span8"><div id="questionList"></div></div></div>`;
+  renderQuestionList();
+}
+function addQuestionForm(){return `<h4>Kendi sorunu ekle</h4><div class="field"><input id="newQText" placeholder="Soru metni"></div><div class="field"><input id="newQChoices" placeholder="Şıklar: A|B|C|D|E"></div><div class="field"><input id="newQAnswer" placeholder="Doğru şık no: 1-5"></div><div class="field"><textarea id="newQSolution" placeholder="Çözüm"></textarea></div><button class="btn primary" onclick="addCustomQuestion()">Ekle</button>`}
+function showAddQuestion(){const b=$('#addQuestionBox'); b.classList.toggle('hidden')}
+function addCustomQuestion(){const text=$('#newQText').value.trim(), choices=$('#newQChoices').value.split('|').map(s=>s.trim()).filter(Boolean), ans=Number($('#newQAnswer').value)-1, sol=$('#newQSolution').value.trim(); if(!text||choices.length<2||ans<0){toast('Soru, şıklar ve doğru cevap gerekli.');return} questionBank.unshift(q(selectedCourse(),currentTopic||Object.keys(topicsFor())[0],selectedExam()==='all'?'Kişisel':selectedExam(),'Kişisel',text,choices,ans,sol||'Çözümü sen ekleyebilirsin.','Kişisel soru')); saveState(); renderQuestions(); toast('Soru eklendi.');}
+function renderQuestionList(){
+  const course=$('#qCourse')?.value || selectedCourse(); const topic=($('#qTopicSearch')?.value||'').toLowerCase(); const term=($('#qSearch')?.value||'').toLowerCase();
+  let list=questionBank.filter(x=>(course==='all'||x.course===course) && (!topic||(x.topic||'').toLowerCase().includes(topic)) && (!term||(x.text+' '+x.solution+' '+x.formula).toLowerCase().includes(term))).slice(0,80);
+  $('#questionList').innerHTML = list.map((x,i)=>questionCard(x,i)).join('') || '<p class="muted">Bu filtrede soru yok. “Soru üret” butonuna basabilirsin.</p>';
+}
+function questionCard(x,i){return `<div class="qcard" data-qid="${x.id}"><div class="between"><div><span class="tag purple">${esc(x.course)}</span><span class="tag green">${esc(x.topic)}</span><span class="tag orange">${esc(x.exam)}</span></div><button class="btn" onclick="addQuestionToBasket('${x.id}')">PDF’e ekle</button></div><p class="qtitle">${i+1}. ${esc(x.text)}</p><div class="choices">${x.choices.map((c,idx)=>`<button class="choice" onclick="checkChoice('${x.id}',${idx},this)">${String.fromCharCode(65+idx)}) ${esc(c)}</button>`).join('')}</div><div class="solution answer"><b>Çözüm:</b> ${esc(x.solution)}<br><br><b>Formül hatırlatması:</b> ${esc(x.formula)}</div><div class="actions"><button class="btn green" onclick="toggleSolution(this)">Çözümü göster</button><button class="btn hot" onclick="makeCardFromQuestion('${x.id}')">Ezber kartı yap</button></div></div>`}
+function toggleSolution(btn){btn.closest('.qcard').querySelector('.solution').classList.toggle('open')}
+function checkChoice(id,idx,btn){const x=questionBank.find(q=>q.id===id); const all=btn.parentElement.querySelectorAll('.choice'); all.forEach((b,i)=>{b.classList.remove('correct','wrong'); if(i===x.answer)b.classList.add('correct')}); if(idx===x.answer){progress.correct++; toast('Doğru! Minik bir yıldız daha ✨')}else{progress.wrong++; btn.classList.add('wrong'); toast('Yanlış ama sorun yok; çözümü sepete atıp tekrar et.')} progress.done++; btn.closest('.qcard').querySelector('.solution').classList.add('open'); saveState();}
+function addQuestionToBasket(id){const x=questionBank.find(q=>q.id===id); if(!x)return; basket.push({id:uid(),type:'Soru',title:`${x.course} - ${x.topic}`,body:`Soru: ${x.text}\nŞıklar: ${x.choices.map((c,i)=>String.fromCharCode(65+i)+') '+c).join(' | ')}\nDoğru cevap: ${String.fromCharCode(65+x.answer)}\nÇözüm: ${x.solution}\nFormül: ${x.formula}`}); saveState(); toast('Soru PDF sepetine eklendi.');}
+function generateTopicQuestions(course,topic,n=50){const made=makeGeneratedQuestions(n, course, topic); questionBank = [...made, ...questionBank]; saveState(); renderQuestions(); toast(`${made.length} soru üretildi: ${course} / ${topic}`)}
+function generateQuestionSet(n=500){
+  const recs=allTopicRecords(); let made=[]; for(let i=0;i<n;i++){const r=recs[i%recs.length]; made.push(...makeGeneratedQuestions(1,r.course,r.topic));}
+  const seen=new Set(questionBank.map(x=>x.text)); made=made.filter(x=>!seen.has(x.text)); questionBank=[...made,...questionBank].slice(0,7000); saveState(); renderAll(); toast(`${made.length} yeni sınav tipi çözümlü soru üretildi.`);
+}
+function makeGeneratedQuestions(n,course,topic){let out=[]; for(let i=0;i<n;i++){out.push(generateOne(course,topic,i));} return out;}
+function generateOne(course,topic,i){
+  const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+  if(course==='Matematik'){
+    if(topic.includes('Temel')){let a=rnd(5,45)*2+1,b=a+2,sum=a+b; return q(course,topic,'DGS/ALES/KPSS','Şablon',`Ardışık iki tek sayının toplamı ${sum} ise büyük sayı kaçtır?`,[b-4,b-2,b,b+2,b+4].map(String),2,`Ardışık tek sayılar x ve x+2 alınır. x+x+2=${sum} ⇒ 2x=${sum-2} ⇒ x=${a}. Büyük sayı ${b}.`,'Ardışık tek sayılar: x, x+2');}
+    if(topic.includes('Bölme')){let d=rnd(3,12),qv=rnd(8,35),r=rnd(0,d-1),num=d*qv+r; return q(course,topic,'DGS/ALES/KPSS','Şablon',`${num} sayısının ${d} ile bölümünden kalan kaçtır?`,[0,1,2,r,d-1].map(String),3,`${num} = ${d}×${qv}+${r}. Kalan ${r} olur.`,'a=bq+r, 0≤r<b');}
+    if(topic.includes('EBOB')){let a=rnd(2,8)*6,b=rnd(2,7)*9; const eb=gcd(a,b), ek=a*b/eb; return q(course,topic,'DGS/ALES/KPSS','Şablon',`${a} ve ${b} sayılarının EBOB’u kaçtır?`,[eb,eb+1,Math.max(1,eb-1),ek,Math.min(a,b)].map(String),0,`Ortak bölenler incelenir. ${a} ve ${b} için en büyük ortak bölen ${eb}.`,'EBOB ortak bölenlerin en büyüğüdür.');}
+    if(topic.includes('Rasyonel')){let a=rnd(1,8),b=rnd(2,9),c=rnd(1,8),d=rnd(2,9); let num=a*d+c*b, den=b*d; let g=gcd(num,den); return q(course,topic,'DGS/ALES/KPSS','Şablon',`${a}/${b} + ${c}/${d} işleminin sonucu kaçtır?`,[simp(num,den),simp(num+1,den),simp(num,den+1),simp(Math.abs(num-den),den),simp(num*2,den)].map(String),0,`Paydalar eşitlenir: (${a}×${d}+${c}×${b})/${b*d}=${num}/${den}=${simp(num,den)}.`,'a/b+c/d=(ad+bc)/bd');}
+    if(topic.includes('Üslü')){let a=rnd(2,5),m=rnd(2,5),n=rnd(1,4); return q(course,topic,'DGS/ALES/KPSS','Şablon',`${a}^${m} · ${a}^${n} işlemi aşağıdakilerden hangisidir?`,[`${a}^${m+n}`,`${a}^${m*n}`,`${a}^${m-n}`,`${a*a}^${m+n}`,`${a}^${m+n+1}`],0,`Aynı tabanlı üslü sayılar çarpılırken üsler toplanır: ${m}+${n}=${m+n}.`,'a^m · a^n = a^(m+n)');}
+    if(topic.includes('Köklü')){let k=rnd(2,9),inside=k*k*rnd(2,7); let rest=inside/(k*k); return q(course,topic,'DGS/ALES/KPSS','Şablon',`√${inside} ifadesi nasıl sadeleşir?`,[`${k}√${rest}`,`${rest}√${k}`,`√${rest}`,`${k*rest}`,`${k+rest}`],0,`${inside}=${k*k}×${rest}. √${inside}=√(${k*k}×${rest})=${k}√${rest}.`,'Tam kare çarpan kök dışına çıkar.');}
+    if(topic.includes('Oran')){let unit=rnd(8,30),a=rnd(2,6),b=rnd(7,14),cost=a*unit; return q(course,topic,'DGS/ALES/KPSS','Şablon',`${a} ürün ${cost} TL ise ${b} ürün kaç TL’dir?`,[b*unit,b*unit+5,b*unit-5,a*b,unit].map(String),0,`Birim fiyat ${cost}/${a}=${unit}. ${b} ürün ${b}×${unit}=${b*unit} TL.`,'Doğru orantıda birim değeri bul.');}
+    if(topic.includes('Denklem')){let a=rnd(2,8),x=rnd(2,15),b=rnd(1,20),c=a*x+b; return q(course,topic,'DGS/ALES/KPSS','Şablon',`${a}x + ${b} = ${c} ise x kaçtır?`,[x,x+1,x-1,x+2,Math.max(0,x-2)].map(String),0,`${a}x=${c}-${b}=${a*x}; x=${a*x}/${a}=${x}.`,'ax+b=c ⇒ x=(c-b)/a');}
+    if(topic.includes('Problemler')){let price=rnd(80,300),pct=[10,20,25,30,40][rnd(0,4)],final=price*(100+pct)/100; return q(course,topic,'DGS/ALES/KPSS','Şablon',`${price} TL’lik ürüne %${pct} zam yapılırsa yeni fiyat kaç TL olur?`,[final,final+10,final-10,price+pct,price-pct].map(x=>String(Math.round(x))),0,`%${pct} zam demek ${price}×${(100+pct)/100}=${Math.round(final)} TL.`,'Zamlı fiyat = ilk fiyat × (1+oran)');}
+    if(topic.includes('Permütasyon')){let total=rnd(5,9),pick=2; let ans=total*(total-1)/2; return q(course,topic,'DGS/ALES/KPSS','Şablon',`${total} kişiden 2 kişilik bir ekip kaç farklı şekilde seçilir?`,[ans,total*(total-1),total+2,total*2,ans+1].map(String),0,`Sıra önemli değil, kombinasyon kullanılır: C(${total},2)=${total}×${total-1}/2=${ans}.`,'C(n,r)=n!/[r!(n-r)!]');}
+  }
+  if(course==='Geometri'){
+    if(topic.includes('Üçgen')){let a=[3,5,6,8,9][rnd(0,4)],b=[4,12,8,15,12][rnd(0,4)]; let c=Math.sqrt(a*a+b*b); if(c%1!==0){a=6;b=8;c=10} return q(course,topic,'DGS/ALES/KPSS','Şablon',`Dik kenarları ${a} ve ${b} olan üçgende hipotenüs kaçtır?`,[c,c+1,c-1,a+b,Math.abs(b-a)].map(String),0,`Pisagor: ${a}²+${b}²=${a*a+b*b}=c² ⇒ c=${c}.`,'Pisagor: a²+b²=c²');}
+    if(topic.includes('Daire')||topic.includes('Çember')){let r=rnd(2,12); return q(course,topic,'KPSS/DGS/ALES','Şablon',`Yarıçapı ${r} olan dairenin alanı kaç π birimkaredir?`,[r*r,2*r,r+2,r*r*2,r].map(x=>x+'π'),0,`Alan=πr²=π×${r}²=${r*r}π.`,'Daire alanı=πr²');}
+    if(topic.includes('Dörtgen')){let a=rnd(3,15),b=rnd(4,20); return q(course,topic,'KPSS/DGS/ALES','Şablon',`Kenarları ${a} ve ${b} olan dikdörtgenin alanı kaçtır?`,[a*b,2*(a+b),a+b,a*a,b*b].map(String),0,`Dikdörtgen alanı kısa kenar × uzun kenar = ${a}×${b}=${a*b}.`,'Dikdörtgen alan = a·b');}
+  }
+  if(course==='Türkçe'){
+    const qs={
+      'Paragraf':['Paragrafta yazarın asıl anlatmak istediği düşünceye ne denir?',['Ana düşünce','Konu','Örnek','Tanım','Başlık'],0,'Ana düşünce yazarın temel mesajıdır.','Konu ne hakkında, ana düşünce ne demek istiyor.'],
+      'Yazım ve Noktalama':['“Ben de geleceğim.” cümlesinde de neden ayrı yazılır?',['Bağlaç olduğu için','Ek olduğu için','Fiil olduğu için','Sıfat olduğu için','Zamir olduğu için'],0,'Buradaki de bağlaçtır ve ayrı yazılır.','Bağlaç olan de ayrı yazılır.'],
+      'Cümlede Anlam':['“Başarılı olmak için düzenli çalıştı.” cümlesinde hangi anlam ilişkisi vardır?',['Amaç-sonuç','Neden-sonuç','Koşul','Karşılaştırma','Varsayım'],0,'“İçin” burada amaç bildirir.','Amaç-sonuç: amacıyla/için.']
+    }; const item=qs[topic]||qs['Paragraf']; return q(course,topic,'DGS/ALES/KPSS','Şablon',item[0],item[1],item[2],item[3],item[4]);
+  }
+  if(course.includes('Mantık')){return q(course,topic,'ALES/DGS/KPSS','Şablon','A, B’den önce; C, B’den sonra ise kesin olan hangisidir?',['A, C’den öncedir','C, A’dan öncedir','B en sondadır','A en sondadır','C en baştadır'],0,'A < B < C ilişkisi kurulur. Bu durumda A, C’den kesinlikle öncedir.','Koşulları çizgi/tablo üzerinde göster.');}
+  if(course==='Tarih'){return q(course,topic,'KPSS','Şablon','Kronoloji sorularında en güvenli yöntem hangisidir?',['Olayları tarih sırasına dizmek','Şıkları ezberlemek','Sadece kişilere bakmak','Uzun olan şıkkı seçmek','Terimleri karıştırmak'],0,'Tarih sorularında olay-akış ilişkisi kurmak doğru cevabı hızlandırır.','Kronoloji = olayların zaman sırası.');}
+  if(course==='Coğrafya'){return q(course,topic,'KPSS','Şablon','Nüfus yoğunluğu nasıl hesaplanır?',['Nüfus / Alan','Alan / Nüfus','Doğum - Ölüm','Göç / Alan','Alan × Nüfus'],0,'Yoğunluk birim alana düşen nüfustur: nüfus / alan.','Yoğunluk = miktar / alan.');}
+  if(course==='Vatandaşlık'){return q(course,topic,'KPSS','Şablon','Yasama yetkisi hangi kuruma aittir?',['TBMM','Cumhurbaşkanı','Danıştay','Valilik','Bakanlık'],0,'Yasama yetkisi TBMM’ye aittir.','Yasama: TBMM.');}
+  return q(course,topic,'Genel','Şablon',`${course} / ${topic} için temel tekrar sorusu hangisidir?`,['Kavramı tanımak','Rastgele işaretlemek','Konuyu atlamak','Sadece ezberlemek','Cevabı beklemek'],0,'Kavramı tanımak, soru tipini çözmenin ilk adımıdır.','Aktif hatırlama ile kavramı kendin açıklamalısın.');
+}
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return Math.abs(a)} function simp(n,d){const g=gcd(n,d); return d/g===1? String(n/g):`${n/g}/${d/g}`}
+function renderAsk(){
+  $('#ask').innerHTML=`<div class="hero"><h2>💬 Soru Sor</h2><p>Burada offline çalışan basit bir çözüm motoru var. Formül, konu özeti veya basit denklem/arithmetic sorularında cevap verir. Çok karmaşık sorularda sana çözüm yolu ve hangi konudan çalışman gerektiğini söyler.</p></div>
+  <div class="grid"><div class="card span7"><h3>Sorunu yaz</h3><div class="field"><textarea id="askText" placeholder="Örn: 3x+5=20 ise x kaçtır? / temel kavramlar formülleri / paragraf nasıl çözülür?"></textarea></div><div class="actions"><button class="btn primary" onclick="answerAsk()">Cevapla</button><button class="btn green" onclick="addAskToBasket()">Cevabı PDF’e ekle</button></div><div id="askAnswer" class="solution"></div></div><div class="card span5"><h3>Hızlı komutlar</h3><button class="btn" onclick="askPreset('Matematik temel kavramlar formülleri')">Temel kavramlar</button> <button class="btn" onclick="askPreset('Paragraf nasıl çözülür')">Paragraf</button> <button class="btn" onclick="askPreset('EBOB EKOK farkı')">EBOB/EKOK</button><p class="muted small">Not: Bu alan görüntülü soru çözmez; soruyu metin olarak yazmalısın.</p></div></div>`;
+}
+function askPreset(s){$('#askText').value=s;answerAsk()}
+function answerAsk(){const txt=$('#askText').value.trim(); const ans=offlineAnswer(txt); $('#askAnswer').innerHTML=ans.replace(/\n/g,'<br>'); state.lastAsk={q:txt,a:ans}; saveState();}
+function offlineAnswer(txt){
+  if(!txt)return 'Sorunu yazınca cevaplayacağım.'; const lower=txt.toLowerCase();
+  const rec=allTopicRecords().find(r=>lower.includes(r.topic.toLowerCase()) || r.topic.toLowerCase().split(' ').some(w=>w.length>4&&lower.includes(w)));
+  const eq=solveLinearEquation(txt); if(eq) return eq;
+  const ar=tryArithmetic(txt); if(ar) return ar;
+  if(rec){return `Konu: ${rec.course} / ${rec.topic}\n\nKısa özet:\n- ${rec.summary.join('\n- ')}\n\nFormül/Kural:\n- ${rec.formulas.join('\n- ')}\n\nSınav ipucu:\n- ${rec.tips.join('\n- ')}\n\nEzber tekniği: ${rec.memory}`;}
+  if(lower.includes('paragraf')) return 'Paragraf çözüm taktiği:\n1) Önce soru kökünü oku.\n2) Metinde yazarın fikrini ara, kendi fikrini karıştırma.\n3) Mutlak ifadeli şıklara dikkat et.\n4) Ana fikir sorusunda örnekleri değil genellemeyi seç.\n\nMini kod: Konu = ne anlatıyor? Ana fikir = ne demek istiyor?';
+  if(lower.includes('pdf')) return 'PDF için istediğin konu/soru/formülü “PDF sepetine ekle” butonuyla biriktir. Sonra PDF Çıktı alanına girip “Yazdır / PDF kaydet”e bas. Tarayıcıdan “PDF olarak kaydet” seç.';
+  return 'Bunu tamamen çözmem için soru biraz daha yapılandırılmış olmalı. Yine de çözüm yolu şöyle:\n1) Sorunun dersini ve konusunu belirle.\n2) Verilenleri sembolleştir.\n3) Ne istendiğini ayrı yaz.\n4) Formül/kural seç.\n5) Şıkları test et veya denklem kur.\n\nİstersen aynı soruyu “ders + konu + tam metin” şeklinde yaz; offline motor daha iyi yakalar.';
+}
+function solveLinearEquation(s){
+  const clean=s.replace(/\s+/g,'').replace(/−/g,'-');
+  let m=clean.match(/(-?\d*)x([+-]\d+)?=(-?\d+)/i); if(!m)return null; let a=m[1]; if(a===''||a==='+')a=1; else if(a==='-')a=-1; else a=Number(a); let b=Number(m[2]||0), c=Number(m[3]); let x=(c-b)/a; return `Denklem: ${a}x ${b>=0?'+':''}${b} = ${c}\n\nÇözüm:\n${a}x = ${c} - (${b}) = ${c-b}\nx = ${c-b} / ${a} = ${x}\n\nFormül hatırlatması: ax+b=c ⇒ x=(c-b)/a`;}
+function tryArithmetic(s){const expr=s.match(/[\d\s+\-*/().,%]+/g)?.join('').replace(/,/g,'.').replace(/%/g,'/100'); if(!expr || expr.trim().length<3)return null; if(!/^[\d\s+\-*/().]+$/.test(expr))return null; try{const val=Function('return ('+expr+')')(); if(Number.isFinite(val))return `İşlem sonucu: ${val}\n\nNot: İşlem önceliği Parantez → Çarpma/Bölme → Toplama/Çıkarma şeklindedir.`}catch(e){} return null;}
+function addAskToBasket(){if(!state.lastAsk){toast('Önce bir cevap üret.');return} basket.push({id:uid(),type:'Soru-Cevap',title:'Soru sor alanı',body:`Soru: ${state.lastAsk.q}\n\nCevap:\n${state.lastAsk.a}`}); saveState(); toast('Soru-cevap PDF sepetine eklendi.');}
+function renderMemory(){
+  const cards=state.cards||[];
+  $('#memory').innerHTML=`<div class="hero"><h2>🧠 Ezber Koçu</h2><p>Aktif hatırlama, aralıklı tekrar, Feynman tekniği, karışık çalışma ve mini test etkisiyle çalış. Ezber değil; geri çağırma kası yapıyoruz.</p></div>
+  <div class="grid"><div class="card span4"><h3>Pomodoro</h3><div class="timer" id="timerText">25:00</div><div class="actions"><button class="btn primary" onclick="startTimer()">Başlat</button><button class="btn" onclick="pauseTimer()">Duraklat</button><button class="btn hot" onclick="resetTimer()">Sıfırla</button></div><p class="muted small">25 dk odak + 5 dk mola. Telefonu uzağa koymak acayip fark ediyor, minik ama net.</p></div>
+  <div class="card span4"><h3>Aktif hatırlama kartları</h3><div class="flash"><div class="flashcard" id="flashCard">${cards.length?esc(cards[flashIndex%cards.length].front):'Konu ekranından kart oluştur.'}</div></div><div class="actions"><button class="btn" onclick="flipFlash()">Çevir</button><button class="btn green" onclick="nextFlash(true)">Bildim</button><button class="btn hot" onclick="nextFlash(false)">Tekrar</button></div><p class="muted small">Kart sayısı: ${cards.length}</p></div>
+  <div class="card span4"><h3>Ezber teknikleri</h3><div class="topiclist"><div class="topic"><b>Aktif hatırlama</b><small>Notu kapat, cevabı kendin üret. Beynin “arama motoru” böyle güçlenir.</small></div><div class="topic"><b>Aralıklı tekrar</b><small>10 dk sonra, 1 gün sonra, 3 gün sonra, 7 gün sonra tekrar.</small></div><div class="topic"><b>Feynman</b><small>Konuyu 12 yaşındaki birine anlatır gibi sadeleştir.</small></div><div class="topic"><b>Interleaving</b><small>Aynı gün sadece tek soru tipi değil, karışık soru çöz.</small></div><div class="topic"><b>Dual coding</b><small>Yazı + tablo + küçük şema birlikte kullan.</small></div></div></div>
+  <div class="card span12"><h3>Bugünkü mini nöro-plan</h3><table class="table"><tr><th>Adım</th><th>Süre</th><th>Ne yap?</th></tr><tr><td>Ön test</td><td>5 dk</td><td>Konuya bakmadan 3 soru dene.</td></tr><tr><td>Özet</td><td>10 dk</td><td>Konu özetini oku, 3 maddeye indir.</td></tr><tr><td>Aktif hatırlama</td><td>8 dk</td><td>Formülü kapatıp kendin yaz.</td></tr><tr><td>Soru</td><td>25 dk</td><td>15 soru çöz, yanlışları sepete at.</td></tr><tr><td>Kapanış</td><td>3 dk</td><td>“Bu konudan sınavda ne sorarlar?” diye kendine anlat.</td></tr></table></div></div>`;
+  updateTimerText();
+}
+function makeFlashCards(course,topic){const t=DATA.courses[course].topics[topic]; state.cards=state.cards||[]; state.cards.push({front:`${topic}: ana fikir ne?`,back:t.summary[0],due:Date.now()+86400000,box:1}); t.formulas.forEach(f=>state.cards.push({front:`${topic} formülü/kuralı`,back:f,due:Date.now()+86400000,box:1})); saveState(); renderMemory(); toast('Ezber kartları oluşturuldu.');}
+function makeCardFromQuestion(id){const x=questionBank.find(q=>q.id===id); state.cards=state.cards||[]; state.cards.push({front:x.text,back:`${x.solution}\nFormül: ${x.formula}`,due:Date.now()+86400000,box:1}); saveState(); toast('Soru ezber kartına dönüştü.');}
+function flipFlash(){const cards=state.cards||[]; if(!cards.length)return; const el=$('#flashCard'); const c=cards[flashIndex%cards.length]; el.textContent = el.textContent===c.front ? c.back : c.front;}
+function nextFlash(ok){const cards=state.cards||[]; if(!cards.length)return; const c=cards[flashIndex%cards.length]; c.box=ok?Math.min(5,(c.box||1)+1):1; const days=[0,1,3,7,14,30][c.box]||1; c.due=Date.now()+days*86400000; flashIndex=(flashIndex+1)%cards.length; saveState(); renderMemory();}
+function startTimer(){if(timer.running)return; timer.running=true; timer.handle=setInterval(()=>{timer.left--; updateTimerText(); if(timer.left<=0){pauseTimer(); toast('Odak turu bitti. 5 dk mola iyi gider.'); progress.done++; saveState();}},1000)}
+function pauseTimer(){timer.running=false; clearInterval(timer.handle)} function resetTimer(){pauseTimer(); timer.left=25*60; updateTimerText()} function updateTimerText(){const el=$('#timerText'); if(!el)return; const m=String(Math.floor(timer.left/60)).padStart(2,'0'), s=String(timer.left%60).padStart(2,'0'); el.textContent=`${m}:${s}`}
+function renderPlanner(){
+  state.studyPlan=state.studyPlan||[];
+  $('#planner').innerHTML=`<div class="hero"><h2>📅 Çalışma Planı</h2><p>Haftalık plan çıkar, görevleri işaretle, ilerlemeyi takip et. Sınav döneminde en büyük lüks: ne çalışacağını düşünmemek.</p><div class="actions"><button class="btn primary" onclick="createPlan(14)">14 günlük plan oluştur</button><button class="btn green" onclick="createPlan(30)">30 günlük plan oluştur</button><button class="btn hot" onclick="clearPlan()">Planı temizle</button></div></div>
+  <div class="grid"><div class="card span12"><h3>Planım</h3><div id="planList">${planHtml()}</div></div></div>`;
+}
+function createPlan(days){const recs=allTopicRecords().filter(r=>selectedExam()==='all'||r.exams.includes(selectedExam())); state.studyPlan=[]; for(let i=0;i<days;i++){const r=recs[i%recs.length]; state.studyPlan.push({id:uid(),day:i+1,done:false,title:`${r.course} - ${r.topic}`,task:`Özet + formül + 20 soru + 3 yanlış analizi`,date:new Date(Date.now()+i*86400000).toLocaleDateString('tr-TR')});} saveState(); renderPlanner(); toast(`${days} günlük plan hazır.`)}
+function planHtml(){if(!state.studyPlan?.length)return '<p class="muted">Henüz plan yok. Üstten 14 veya 30 günlük plan oluştur.</p>'; return `<table class="table"><tr><th>Gün</th><th>Tarih</th><th>Konu</th><th>Görev</th><th>Durum</th></tr>${state.studyPlan.map(p=>`<tr><td>${p.day}</td><td>${p.date}</td><td>${esc(p.title)}</td><td>${esc(p.task)}</td><td><button class="btn ${p.done?'green':''}" onclick="togglePlan('${p.id}')">${p.done?'Tamam':'İşaretle'}</button></td></tr>`).join('')}</table>`}
+function togglePlan(id){const p=state.studyPlan.find(x=>x.id===id); if(p){p.done=!p.done; if(p.done)progress.done++; saveState(); renderPlanner();}}
+function clearPlan(){state.studyPlan=[]; saveState(); renderPlanner();}
+function renderPdf(){
+  $('#pdf').innerHTML=`<div class="hero"><h2>🖨️ PDF Çıktı Hazırlayıcı</h2><p>Sepete eklediğin konu, formül, soru ve cevapları tek föy haline getir. “Yazdır / PDF kaydet” dediğinde tarayıcıdan PDF olarak kaydedebilirsin.</p><div class="actions"><button class="btn primary" onclick="window.print()">Yazdır / PDF kaydet</button><button class="btn green" onclick="addCustomNoteToBasket()">Notu sepete ekle</button><button class="btn hot" onclick="clearBasket()">Sepeti temizle</button></div></div>
+  <div class="grid"><div class="card span4 noPrint"><h3>Özel not ekle</h3><div class="field"><input id="noteTitle" placeholder="Başlık"></div><div class="field"><textarea id="noteBody" placeholder="Kendi notunu yaz..."></textarea></div><p class="muted small">Çıktıyı PDF yapmak için Chrome: Yazdır → Hedef: PDF olarak kaydet.</p></div><div class="card span8"><h3>Çıktı önizleme</h3><div class="printArea" id="printArea">${basketHtml()}</div></div></div>`;
+}
+function basketHtml(){if(!basket.length)return '<p class="muted">Sepet boş. Konu, formül veya soru ekranlarından “PDF’e ekle” butonunu kullan.</p>'; return `<h1>Sınav Atlası Çalışma Föyü</h1><p>DGS • ALES • KPSS offline çalışma çıktısı</p>${basket.map((b,i)=>`<section style="page-break-inside:avoid;margin:18px 0;padding-bottom:12px;border-bottom:1px solid #ddd"><h2>${i+1}. ${esc(b.title)}</h2><p><b>Tür:</b> ${esc(b.type)}</p><pre style="white-space:pre-wrap;font-family:inherit;line-height:1.55">${esc(b.body)}</pre><button class="btn noPrint" onclick="removeBasket('${b.id}')">Kaldır</button></section>`).join('')}`}
+function addCustomNoteToBasket(){const title=$('#noteTitle').value.trim()||'Kişisel not'; const body=$('#noteBody').value.trim(); if(!body){toast('Not alanı boş.');return} basket.push({id:uid(),type:'Kişisel not',title,body}); saveState(); renderPdf(); toast('Not sepete eklendi.');}
+function removeBasket(id){basket=basket.filter(b=>b.id!==id); saveState(); renderPdf();}
+function clearBasket(){basket=[]; saveState(); renderPdf(); toast('PDF sepeti temizlendi.');}
+function renderData(){
+  $('#data').innerHTML=`<div class="hero"><h2>🗂️ Veri Yönetimi</h2><p>Uygulama tamamen offline olduğu için veriler tarayıcı hafızasında saklanır. İstersen yedek alabilir veya başka bilgisayara aktarabilirsin.</p></div>
+  <div class="grid"><div class="card span6"><h3>Yedek / Aktar</h3><div class="actions"><button class="btn primary" onclick="exportData()">Veriyi indir</button><button class="btn green" onclick="$('#importFile').click()">Veri yükle</button><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)"></div><p class="muted small">Notların, soruların, kartların ve planın JSON olarak taşınır.</p></div><div class="card span6"><h3>Temiz başlangıç</h3><button class="btn hot" onclick="resetAll()">Tüm verileri sıfırla</button><p class="muted small">Bu işlem kişisel soru havuzunu, planı, kartları ve sepeti temizler.</p></div><div class="card span12"><h3>İçerik genişletme notu</h3><p class="summarybox">Bu sürüm kapsamlı bir offline başlangıç dosyasıdır. Gerçek sınav kalitesinde binlerce özgün soru için en sağlıklı yöntem: bu altyapıya ders ders editör onaylı soru bankası eklemek. Uygulama bunu taşıyacak şekilde hazırlandı: soru ekleme, üretme, çözüm, formül hatırlatma, kart ve PDF sistemi var.</p></div></div>`;
+}
+function exportData(){const blob=new Blob([JSON.stringify(loadState(),null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='sinav-atlasi-yedek.json'; a.click(); URL.revokeObjectURL(a.href)}
+function importData(e){const file=e.target.files[0]; if(!file)return; const r=new FileReader(); r.onload=()=>{try{localStorage.setItem(storeKey,r.result); state=loadState(); questionBank=state.questionBank||[]; basket=state.basket||[]; progress=state.progress||{done:0,correct:0,wrong:0,sessions:[]}; renderAll(); toast('Veri yüklendi.')}catch(err){toast('Dosya okunamadı.')}}; r.readAsText(file)}
+function resetAll(){if(!confirm('Tüm yerel veriler silinsin mi?'))return; localStorage.removeItem(storeKey); state=defaultState(); questionBank=[]; basket=[]; progress=state.progress; seedBaseQuestions(); renderAll(); toast('Sıfırlandı.');}
+init();
+</script>
+</body>
+</html>
